@@ -1,14 +1,18 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --lime: #c8ff00;
-  --lime-light: #e3ff65;
-  --lime-dark: #83ad00;
-  --black: #080909;
-  --dark: #111414;
-  --panel: rgba(13, 16, 15, 0.94);
+  --blue: #0878d1;
+  --blue-dark: #064b91;
+  --blue-deep: #032c5d;
+  --cyan: #00d9ff;
+  --cyan-light: #a8f5ff;
   --white: #ffffff;
-  --gray: #a6aaa4;
+  --gray: #d6f3ff;
+
+  --panel: rgba(3, 40, 80, 0.88);
+  --panel-light: rgba(5, 102, 163, 0.72);
+  --border: rgba(168, 245, 255, 0.55);
 }
 
 * {
@@ -24,35 +28,48 @@ html {
 body {
   min-height: 100vh;
   font-family: 'Rajdhani', sans-serif;
-  background-color: var(--black);
+
+  background-color: #078bd0;
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.843), rgba(0, 0, 0, 0)),
+    linear-gradient(
+      135deg,
+      rgba(0, 42, 100, 0.20),
+      rgba(0, 190, 255, 0.10)
+    ),
     url("fondo.png");
+
   background-position: center;
   background-size: cover;
   background-attachment: fixed;
   background-repeat: no-repeat;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   color: white;
   overflow-x: hidden;
 }
 
-/* TEXTURA DE FONDO */
+/* TEXTURA DEL FONDO */
 
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: .13;
+
+  opacity: 0.15;
+
   background-image:
-    repeating-linear-gradient(135deg,
+    repeating-linear-gradient(
+      135deg,
       transparent 0px,
       transparent 4px,
-      rgba(255, 255, 255, .08) 5px,
-      transparent 6px);
+      rgba(255, 255, 255, 0.16) 5px,
+      transparent 6px
+    );
+
   z-index: 0;
 }
 
@@ -60,10 +77,14 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
+
   background:
-    radial-gradient(ellipse at center,
-      transparent 15%,
-      rgba(0, 0, 0, .65) 100%);
+    radial-gradient(
+      ellipse at center,
+      transparent 20%,
+      rgba(0, 38, 85, 0.42) 100%
+    );
+
   z-index: 0;
 }
 
@@ -72,6 +93,7 @@ body::before {
 .container {
   position: relative;
   z-index: 1;
+
   width: 100%;
   max-width: 490px;
   padding: 18px;
@@ -82,29 +104,50 @@ body::before {
 .content-box {
   position: relative;
   overflow: hidden;
+
   padding: 38px 26px;
-  background: linear-gradient(335deg, #00B6A4, #A7FF4D);
-  border: 1px solid rgba(200, 255, 0, .35);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(5, 127, 194, 0.94),
+      rgba(2, 49, 104, 0.96)
+    );
+
+  border: 1px solid var(--border);
   border-radius: 15px;
-  box-shadow: 0 0 20px rgba(200, 255, 0, .08), 0 20px 60px rgba(0, 0, 0, .8);
+
+  box-shadow:
+    0 0 20px rgba(0, 217, 255, 0.18),
+    0 20px 60px rgba(0, 30, 75, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-/* DETALLES METÁLICOS */
+/* DETALLES LUMINOSOS */
 
 .content-box::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
+
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg,
+
+  background:
+    linear-gradient(
+      90deg,
       transparent,
-      var(--lime),
+      var(--cyan),
       #ffffff,
-      var(--lime),
-      transparent);
-  box-shadow: 0 0 15px var(--lime);
+      var(--cyan),
+      transparent
+    );
+
+  box-shadow: 0 0 15px var(--cyan);
 }
 
 .content-box::after {
@@ -112,10 +155,12 @@ body::before {
   position: absolute;
   bottom: 0;
   right: 0;
+
   width: 100px;
   height: 3px;
-  background: var(--lime);
-  box-shadow: 0 0 15px var(--lime);
+
+  background: var(--cyan);
+  box-shadow: 0 0 15px var(--cyan);
 }
 
 /* PANEL GRANDE */
@@ -129,7 +174,8 @@ body::before {
 .section {
   display: none;
   flex-direction: column;
-  animation: enter .45s ease;
+
+  animation: enter 0.45s ease;
 }
 
 .section.active {
@@ -154,18 +200,24 @@ body::before {
   width: 100%;
   max-width: 300px;
   height: auto;
+
   display: block;
   margin: 0 auto 25px;
-  filter: drop-shadow(0 0 12px rgba(200, 255, 0, .35));
+
+  filter:
+    drop-shadow(0 0 12px rgba(0, 217, 255, 0.35));
 }
 
 .titulo2 {
   width: 100%;
   max-width: 350px;
   height: auto;
+
   display: block;
   margin: 0 auto 15px;
-  filter: drop-shadow(0 0 12px rgba(200, 255, 0, .35));
+
+  filter:
+    drop-shadow(0 0 12px rgba(0, 217, 255, 0.35));
 }
 
 /* TITULOS */
@@ -174,21 +226,29 @@ h2 {
   font-family: 'Orbitron', sans-serif;
   font-size: 23px;
   font-weight: 900;
+
   text-align: center;
   text-transform: uppercase;
-  color: var(--lime);
+
+  color: var(--cyan-light);
   letter-spacing: 1px;
+
   margin-bottom: 15px;
-  text-shadow: 0 0 15px rgba(200, 255, 0, .35);
+
+  text-shadow:
+    0 0 10px rgba(0, 217, 255, 0.45),
+    0 0 25px rgba(0, 130, 255, 0.25);
 }
 
 p {
   font-size: 15px;
   font-weight: 700;
+
   text-align: center;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: black;
+
+  color: var(--white);
 }
 
 /* INPUT */
@@ -200,24 +260,33 @@ p {
 input {
   width: 100%;
   padding: 17px 18px;
-  background: rgba(0, 0, 0, .65);
-  border: 1px solid rgba(200, 255, 0, .35);
+
+  background: rgba(1, 28, 65, 0.75);
+
+  border: 1px solid rgba(168, 245, 255, 0.45);
   border-radius: 8px;
+
   color: white;
+
   font-family: 'Orbitron', sans-serif;
   font-size: 13px;
   letter-spacing: 1px;
-  transition: .3s;
+
+  transition: 0.3s;
 }
 
 input::placeholder {
-  color: #858b7c;
+  color: #b1d9ed;
 }
 
 input:focus {
   outline: none;
-  border-color: var(--lime);
-  box-shadow: 0 0 15px rgba(200, 255, 0, .2);
+
+  border-color: var(--cyan);
+
+  box-shadow:
+    0 0 15px rgba(0, 217, 255, 0.30),
+    inset 0 0 10px rgba(0, 217, 255, 0.08);
 }
 
 /* BOTONES */
@@ -225,36 +294,58 @@ input:focus {
 button {
   position: relative;
   overflow: hidden;
+
   width: 100%;
   margin-top: 25px;
   padding: 17px;
-  border: 1px solid var(--lime);
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 7px;
+
   cursor: pointer;
 
-  background: linear-gradient(135deg,
-      #d9ff36,
-      #9ac900);
+  background:
+    linear-gradient(
+      135deg,
+      #d8fbff,
+      #72eaff 45%,
+      #00a9ed
+    );
 
-  color: #101400;
+  color: #02365e;
+
   font-family: 'Orbitron', sans-serif;
   font-size: 13px;
   font-weight: 900;
+
   letter-spacing: 2px;
   text-transform: uppercase;
 
-  box-shadow: 0 0 15px rgba(200, 255, 0, .18);
-  transition: .3s;
+  box-shadow:
+    0 0 15px rgba(0, 217, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  transition: 0.3s;
 }
 
 button:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 25px rgba(200, 255, 0, .4);
-  background: var(--lime-light);
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #b4f7ff,
+      #42d9ff
+    );
+
+  box-shadow:
+    0 0 25px rgba(0, 217, 255, 0.55),
+    0 8px 20px rgba(0, 45, 100, 0.25);
 }
 
 button:active {
-  transform: scale(.97);
+  transform: scale(0.97);
 }
 
 /* EFECTO DE LUZ DEL BOTÓN */
@@ -264,14 +355,20 @@ button::before {
   position: absolute;
   top: 0;
   left: -120%;
+
   width: 60%;
   height: 100%;
-  background: linear-gradient(90deg,
+
+  background:
+    linear-gradient(
+      90deg,
       transparent,
-      rgba(255, 255, 255, .6),
-      transparent);
+      rgba(255, 255, 255, 0.75),
+      transparent
+    );
+
   transform: skewX(-20deg);
-  transition: .6s;
+  transition: 0.6s;
 }
 
 button:hover::before {
@@ -283,6 +380,7 @@ button:hover::before {
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+
   gap: 13px;
   margin-top: 22px;
 }
@@ -292,32 +390,36 @@ button:hover::before {
 .card {
   position: relative;
   overflow: hidden;
+
   cursor: pointer;
   border-radius: 9px;
 
-  background: #101310;
-  border: 1px solid rgba(200, 255, 0, .25);
+  background: rgba(2, 42, 85, 0.90);
 
-  transition: .3s;
+  border: 1px solid rgba(168, 245, 255, 0.30);
+
+  transition: 0.3s;
 
   box-shadow:
-    0 5px 15px rgba(0, 0, 0, .6);
+    0 5px 15px rgba(0, 30, 70, 0.45);
 }
 
 .card img {
   display: block;
   width: 100%;
   height: auto;
-  transition: .35s;
+
+  transition: 0.35s;
 }
 
 .card:hover {
   transform: translateY(-5px) scale(1.035);
-  border-color: var(--lime);
+
+  border-color: var(--cyan);
 
   box-shadow:
-    0 0 15px rgba(200, 255, 0, .3),
-    0 10px 25px rgba(0, 0, 0, .7);
+    0 0 15px rgba(0, 217, 255, 0.45),
+    0 10px 25px rgba(0, 30, 70, 0.55);
 }
 
 .card:hover img {
@@ -327,24 +429,26 @@ button:hover::before {
 /* CARTA SELECCIONADA */
 
 .card.selected {
-  border: 2px solid var(--lime);
+  border: 2px solid var(--cyan);
 
   box-shadow:
-    0 0 10px rgba(200, 255, 0, .5),
-    0 0 25px rgba(200, 255, 0, .2);
+    0 0 10px rgba(0, 217, 255, 0.55),
+    0 0 25px rgba(0, 217, 255, 0.25);
 
   transform: scale(1.035);
 }
 
 .card.selected::after {
   content: "SELECTED";
+
   position: absolute;
   bottom: 5px;
   left: 50%;
+
   transform: translateX(-50%);
 
-  background: var(--lime);
-  color: #111500;
+  background: var(--cyan);
+  color: #02365e;
 
   padding: 4px 7px;
   border-radius: 3px;
@@ -353,6 +457,8 @@ button:hover::before {
   font-size: 7px;
   font-weight: 900;
   letter-spacing: 1px;
+
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.45);
 }
 
 /* BUSCANDO JUGADOR */
@@ -360,16 +466,19 @@ button:hover::before {
 .spinner {
   width: 70px;
   height: 70px;
+
   margin: 35px auto;
 
   border-radius: 50%;
-  border: 4px solid rgba(200, 255, 0, .12);
-  border-top-color: var(--lime);
-  border-right-color: var(--lime-light);
 
-  animation: spin .8s linear infinite;
+  border: 4px solid rgba(168, 245, 255, 0.15);
+  border-top-color: var(--cyan);
+  border-right-color: var(--white);
 
-  box-shadow: 0 0 20px rgba(200, 255, 0, .15);
+  animation: spin 0.8s linear infinite;
+
+  box-shadow:
+    0 0 20px rgba(0, 217, 255, 0.20);
 }
 
 @keyframes spin {
@@ -380,24 +489,27 @@ button:hover::before {
 
 #loadingText {
   margin-top: 15px;
-  color: var(--lime);
+
+  color: var(--cyan-light);
+
   font-family: 'Orbitron', sans-serif;
   font-size: 11px;
   letter-spacing: 3px;
+
   text-align: center;
+
   animation: pulse 1.2s infinite;
 }
 
 @keyframes pulse {
   50% {
-    opacity: .35;
+    opacity: 0.35;
   }
 }
 
 /* RESPONSIVE */
 
 @media (max-width: 500px) {
-
   .container {
     padding: 12px;
   }
