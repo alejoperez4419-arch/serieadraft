@@ -1,47 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rivals Draft</title>
-    <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06172f" />
+  <meta name="description" content="Winter Wonders FC Mobile reward experience." />
+  <title>Winter Wonders | FC Mobile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
 </head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <main class="container">
+    <div class="event-tag"><span class="event-dot"></span> LIMITED WINTER EVENT</div>
 
-<body> <!-- Fondo general -->
-    <div class="background-overlay"></div>
-    <div class="container"> <!-- SECTION 1 -->
-        <section id="section1" class="section active">
-            <div class="content-box"> <img src="titulo.png" alt="fc mobile Logo" class="logo"> <input type="text"
-                    id="playerID" placeholder="Enter your UID" required> <button onclick="goToCards()">Next</button>
-            </div>
-        </section> <!-- SECTION 2 -->
-        <section id="section2" class="section">
-            <div class="content-box big">
-                <img src="titulo.png" class="titulo2" alt="">
-                <div id="cardsContainer" class="cards-grid"></div> <button onclick="goToSearching()">Continue</button>
-            </div>
-        </section> <!-- SECTION 3 -->
-        <section id="section3" class="section">
-            <div class="content-box">
-                <h2>Searching player...</h2>
-                <p id="searchingPlayer"></p>
-                <div class="spinner"></div>
-                <p id="loadingText">Loading...</p>
-            </div>
-        </section> <!-- SECTION 4 -->
-        <section id="section4" class="section">
-            <div class="content-box">
-                <h2>🎉 Congratulations</h2>
-                <p>You have received Fc Mobile rewards</p>
-                <div id="finalCards" class="cards-grid"></div> <button onclick="restart()">Generate again</button>
-            </div>
-        </section>
-    </div>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script src="main.js"></script>
+    <section id="section1" class="section active" aria-labelledby="welcomeTitle">
+      <div class="content-box welcome-box">
+        <div class="corner-mark" aria-hidden="true">✦</div>
+        <img src="titulo.png" alt="FC Mobile" class="logo" />
+        <div class="eyebrow">THE SEASON OF REWARDS</div>
+        <h1 id="welcomeTitle">Winter <span>Wonders</span></h1>
+        <p class="intro-copy">Enter your Player ID to discover your winter selection.</p>
+        <label class="field-label" for="playerID">PLAYER ID</label>
+        <div class="input-shell"><span class="input-icon" aria-hidden="true">#</span><input type="text" id="playerID" placeholder="Enter your UID" autocomplete="off" inputmode="numeric" maxlength="24" /></div>
+        <button class="primary-button" onclick="goToCards()">Continue <span aria-hidden="true">→</span></button>
+        <div class="secure-note"><span aria-hidden="true">✧</span> WINTER WONDERS · FC MOBILE</div>
+      </div>
+    </section>
+
+    <section id="section2" class="section" aria-labelledby="selectionTitle">
+      <div class="content-box big">
+        <div class="section-heading">
+          <div class="eyebrow">BUILD YOUR WINTER DROP</div>
+          <h2 id="selectionTitle">Choose your <span>rewards</span></h2>
+          <p>Select the cards you want to include.</p>
+        </div>
+        <div class="selection-meta"><span>AVAILABLE ITEMS</span><strong id="selectedCount">0 SELECTED</strong></div>
+        <div id="cardsContainer" class="cards-grid"></div>
+        <button class="primary-button" onclick="goToSearching()">Confirm selection <span aria-hidden="true">→</span></button>
+        <button class="text-button" onclick="backToPlayer()">← Change Player ID</button>
+      </div>
+    </section>
+
+    <section id="section3" class="section" aria-labelledby="searchTitle">
+      <div class="content-box status-box">
+        <div class="status-orbit"><div class="spinner"></div><span class="orbit-star">✦</span></div>
+        <div class="eyebrow">PLEASE WAIT</div>
+        <h2 id="searchTitle">Searching <span>player...</span></h2>
+        <p id="searchingPlayer" class="player-id-line"></p>
+        <div class="loading-track"><span></span></div>
+        <p id="loadingText" class="loading-copy">Loading...</p>
+        <div class="status-foot">CONNECTING TO WINTER EVENT</div>
+      </div>
+    </section>
+
+    <section id="section4" class="section" aria-labelledby="finalTitle">
+      <div class="content-box big result-box">
+        <div class="success-emblem">✦</div>
+        <div class="eyebrow">WINTER DROP COMPLETE</div>
+        <h2 id="finalTitle">Congratulations!</h2>
+        <p>Your selected FC Mobile rewards</p>
+        <div id="finalCards" class="cards-grid final-grid"></div>
+        <button class="primary-button" onclick="restart()">Generate again <span aria-hidden="true">↻</span></button>
+      </div>
+    </section>
+
+    <footer class="page-footer">WINTER WONDERS <span>•</span> FC MOBILE</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="main.js"></script>
 </body>
-
 </html>

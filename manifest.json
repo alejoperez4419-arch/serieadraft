@@ -1,24 +1,14 @@
 {
-  "name": "Street Stars",
-  "short_name": "Street Stars",
-  "start_url": "/",
-  "scope": "/",
+  "name": "Winter Wonders FC Mobile",
+  "short_name": "Winter Wonders",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#020b08",
-  "theme_color": "#020b08",
+  "background_color": "#03152e",
+  "theme_color": "#06172f",
   "orientation": "portrait",
   "icons": [
-    {
-      "src": "admin.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "admin.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    { "src": "admin.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "admin.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
